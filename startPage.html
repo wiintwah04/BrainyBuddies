@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brainy Buddies</title>
+    <style>
+        #music-frame {
+            width: 0;
+            height: 0;
+            border: 0;
+            visibility: hidden;
+        }
+        body {
+            background-image: url('image/bg.jpg');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        img {
+            width: 650px;
+            height: 550px;
+        /* Reduced margin between logo and button */
+            display: block;
+            position: absolute;
+            margin-bottom:190px;
+        }
+
+        input[type="image"] {
+            display: block;
+            width: 400px;
+            height: 130px;
+            border: none;
+            cursor: url("image/Cursor.png"), auto;
+            animation: zoomInOut 2s ease-in-out infinite; /* Apply animation */
+            margin-top: 130px;
+            /* position: absolute; */
+            margin-top: 360px;
+            
+        }
+
+        @media (min-width: 768px) {
+            input[type="image"] {
+                width: 60%;
+                height: auto;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            input[type="image"] {
+                width: 500px;
+                height: 150px;
+            }
+        }
+
+        html {
+            cursor: url("image/Cursor.png"), auto;
+        }
+
+        /* Zoom in, zoom out animation */
+        @keyframes zoomInOut {
+            0%, 100% {
+                transform: scale(1); /* Normal size */
+            }
+            50% {
+                transform: scale(1.1); /* Zoomed in */
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="image/brainy2-01.png" alt="Brainy Buddies Logo">
+        <iframe id="music-frame" src="index.html"></iframe>
+        <form id="catalog-form" action="catalogePage.html">
+            <input type="image" src="image/B2.png" alt="Submit" onClick="Start(event)">
+        </form>     
+    </div>
+
+    <audio src="image/StartButton.mp3" id="StartButton"></audio>
+
+    <script>      
+        function Start(event){
+            event.preventDefault(); // Prevent form submission
+
+            let StartButton = document.getElementById('StartButton');
+            StartButton.play();
+
+            // Delay form submission until after the sound plays
+            setTimeout(function() {
+                document.getElementById('catalog-form').submit();
+            }, 300); // Adjust the delay to match the duration of the sound
+        }
+    </script>
+</body>
+</html>

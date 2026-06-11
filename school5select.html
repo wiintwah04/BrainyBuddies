@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits(Level 1)</title>
+    <style>
+        body {
+            background-image: url('image/bg3.jpg');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .container {
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 10px; /* Padding to avoid overflow on small screens */
+        }
+        .button-container {
+            display: grid;
+            grid-template-columns: repeat(2, 430px); /* Two columns */
+            /* gap: -5px; */
+            justify-content: center;
+            margin-right: 20px;
+            margin-bottom: 30px;
+        }
+        .button-container form {
+            margin: 0;
+            padding: 0;
+        }
+        .button-container input[type="image"] {
+            width: 400px; /* Original width */
+            height: auto; /* Original height */
+            max-height: 200px; /* Original max-height */
+            border: none;
+           
+            
+        }
+        #button1 {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
+        }
+        /* Hide the iframe */
+        #music-frame {
+            width: 0;
+            height: 0;
+            border: 0;
+            visibility: hidden;
+        }
+
+        /* Media Queries for Responsive Design */
+        @media (max-width: 1200px) {
+            .button-container input[type="image"] {
+                width: 600px;
+                height: 250px;
+                max-height: 200px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .button-container input[type="image"] {
+                width: 500px;
+                height: 200px;
+                max-height: 150px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .button-container input[type="image"] {
+                width: 400px;
+                height: 150px;
+                max-height: 120px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .button-container input[type="image"] {
+                width: 300px;
+                height: 120px;
+                max-height: 100px;
+            }
+        }
+
+        html {
+            cursor: url("image/Cursor.png"), auto;
+        }
+
+        input[type="image"] {            
+            cursor: url("image/Cursor.png"), auto;
+        }
+
+        /* Style for the logo image */
+        .logo {
+            width: 450px; /* Adjust width */
+            max-width: 100%;
+            height: auto; /* Maintain aspect ratio */
+            
+        }
+    </style>
+</head>
+<body>
+    <img src="image/brainy2-01.png" alt="Brainy Buddies Logo" class="logo">
+    <iframe id="music-frame" src="index.html"></iframe>
+    <audio src="image/StartButton.mp3" id="StartButton"></audio>
+    <form id="button1" action="fruitmapPage.html" onsubmit="playButtonSound(event)">
+        <input type="image" src="image/back.png" alt="Button " height="130" width="130">
+    </form>
+    <div class="container">
+        <div class="button-container">
+            <form action="school5quPage.php" onsubmit="playButtonSound(event)">
+                <input type="image" src="image/blue.png" alt="Button 1">
+            </form>
+            <form action="school5blankPage.php" onsubmit="playButtonSound(event)"> 
+                <input type="image" src="image/green.png" alt="Button 2">
+            </form>
+        </div>
+       
+        <div class="button-container">
+            <form action="school5correctForm.php" onsubmit="playButtonSound(event)">
+                <input type="image" src="image/red.png" alt="Button 3">
+            </form>
+            <form action="school5choice.php" onsubmit="playButtonSound(event)">
+                <input type="image" src="image/yellow.png" alt="Button 4">
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function playButtonSound(event) {
+            event.preventDefault(); // Prevent form submission
+            let buttonSound = document.getElementById('StartButton');
+            buttonSound.play();
+            setTimeout(function() {
+                event.target.submit();
+            }, 200); // Adjust the delay to match the duration of the sound
+        }
+    </script>
+</body>
+</html>

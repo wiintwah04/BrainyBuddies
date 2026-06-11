@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category</title>
+    <style>
+        body {
+           background-color: #E2DDDC;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; 
+            font-family: Arial, sans-serif;
+        }
+        
+        /* Hide the iframe */
+        #music-frame {
+            width: 0;
+            height: 0;
+            border: 0;
+            visibility: hidden;
+        }
+        #animation-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 500px;
+            height: 700px;
+            object-fit: cover;
+            z-index: -1;
+            max-width: 500px;
+        }
+
+        html {
+            cursor: url("image/Cursor.png"), auto;
+        }
+
+        input[type="image"] {            
+            cursor: url("image/Cursor.png"), auto;
+        }
+
+        .container{
+            display: absolute;
+            z-index: 999;
+            width: 60%;
+            margin-left: 500px;
+            height: 100%;
+            margin-top: 40px;
+        }
+
+        .button-container1{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button-container2{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button-container input[type="image"] {
+            width: 250px; /* Fixed width for all buttons */
+            height: 250px; /* Fixed height for all buttons */
+            border: none;
+            object-fit: cover;
+        }
+        
+    </style>
+</head>
+<body>
+    <iframe id="music-frame" src="index.html"></iframe>
+
+    <video id="animation-video" autoplay loop muted>
+        <source src="image/animation.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="container">
+        
+            <div class="button-container1">
+            <form action="fruitmapPage.html" id="form1">
+                <input type="image" src="image/Game btn-01.png" alt="Button 1" onclick="Start(event, 'form1')" width="250" height="250">
+            </form>
+            <form action="animalmapPage.html" id="form2">
+                <input type="image" src="image/Game btn-02.png" alt="Button 2" onclick="Start(event, 'form2')" width="250" height="250">
+            </form>
+            <form action="schoolmapPage.html" id="form3">
+                <input type="image" src="image/Game btn-03.png" alt="Button 3" onclick="Start(event, 'form3')" width="250" height="250">
+            </form>
+            </div>
+            <div class="button-container2" name="line2">
+                <form action="jobmapPage.html" id="form4">
+                    <input type="image" src="image/Game btn-04.png" alt="Button 4" onclick="Start(event, 'form4')" width="250" height="250">
+                </form>
+                <form action="homemapPage.html" id="form5">
+                    <input type="image" src="image/Game btn-05.png" alt="Button 5" onclick="Start(event, 'form5')" width="250" height="250">
+                </form>
+            </div>
+        
+    </div>
+
+    <audio src="image/StartButton.mp3" id="StartButton"></audio>
+    
+    <script>
+        function Start(event, formId) {
+            event.preventDefault(); // Prevent form submission
+
+            let StartButton = document.getElementById('StartButton');
+            StartButton.play();
+
+            // Delay form submission until after the sound plays
+            StartButton.onended = function() {
+                document.getElementById(formId).submit();
+            };
+        }
+    </script>
+</body>
+</html>

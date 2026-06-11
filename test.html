@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .swal2-footer .swal2-button {
+            margin: 0 5px;
+            padding: 10px 20px;
+           
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .swal2-button i {
+            margin-right: 8px; /* Space between icon and text */
+        }
+    </style>
+</head>
+<body>
+<div class="button">
+    <form onsubmit="fire(event)">
+        <input type="submit" value="Menu">
+    </form>
+</div>
+</body>
+<script>
+    function fire(event){
+        event.preventDefault(); // Prevent form submission
+        Swal.fire({
+            title: "Choose an option",
+            text: "Please select one of the following options:",
+            icon: "success",
+            showConfirmButton: false, // Hide the default confirm button
+            footer: `
+            <input class="swal2-button" onclick="option1()" type="image" src="image/re.png" alt="Button 1" height="100" width="100">
+            <input class="swal2-button" onclick="option2()" type="image" src="image/menu.png" alt="Button 2" height="100" width="100">
+            <input class="swal2-button" onclick="option3()" type="image" src="image/next1.png" alt="Button 3" height="100" width="100">
+            `
+        });
+    }
+
+    function option1() {
+        Swal.fire('You chose Option 1!');
+    }
+
+    function option2() {
+        Swal.fire('You chose Option 2!');
+    }
+
+    function option3() {
+        Swal.fire('You chose Option 3!');
+    }
+</script>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <script>
+        window.onload = function() {
+            var audio = document.getElementById('background_audio');
+
+            // Ensure the audio is fully loaded before setting the volume
+            audio.addEventListener('canplaythrough', function() {
+                // Set the audio volume to a lower level
+                audio.volume = 1.0; // Adjust this value (0.0 to 1.0) as needed
+            });
+
+            // Check if there's a saved playback time in localStorage
+            var savedTime = localStorage.getItem('audioTime');
+            if (savedTime) {
+                audio.currentTime = savedTime;
+            }
+
+            // Save the current playback time to localStorage periodically
+            audio.ontimeupdate = function() {
+                localStorage.setItem('audioTime', audio.currentTime);
+            };
+
+            // Attempt to play the audio
+            audio.play().catch(function(error) {
+                console.log('Autoplay was prevented:', error);
+                // Optionally, provide some UI feedback or a play button for the user to start the audio
+            });
+        };
+    </script>
+</head>
+<body>
+    <audio id="background_audio" src="image/bgau.mp3" loop></audio>    
+</body>
+</html>

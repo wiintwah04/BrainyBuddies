@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map of Home Appliances</title>
+    <style>
+        body {
+            background-image: url('image/map1.jpg');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: 1370px 650px;
+            margin: 0;
+            padding: 0;
+        }
+        #button1 {
+            position: absolute;
+            top: 350px;
+            left: 220px;
+        }
+        #button2 {
+            position: absolute;
+            bottom: 475px;
+            left: 270px; 
+        }
+        #button3 {
+            position: absolute;
+            top: 80px;
+            left: 600px; 
+        }
+        #button4 {
+            position: absolute;
+            top: 50px;
+            left: 930px; 
+        }
+        #button5 {
+            position: absolute;
+            top: 340px;
+            left: 1190px; 
+        }
+        form {
+            border: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        html {
+            cursor: url("image/Cursor.png"), auto;
+        }
+
+        input[type="image"] {            
+            cursor: url("image/Cursor.png"), auto;
+        }
+
+        #back {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
+        }
+
+        /* Hide the iframe */
+        #music-frame {
+            width: 0;
+            height: 0;
+            border: 0;
+            visibility: hidden;
+        }
+    </style>
+     
+</head>
+<body>
+    <iframe id="music-frame" src="index.html"></iframe>
+
+    <audio src="image/StartButton.mp3" id="StartButton"></audio>
+
+    <div class="back">
+        <form id="back" action="catalogePage.html" onsubmit="playSound(event)">
+            <input type="image" src="image/back.png" alt="Back Button" width="130" height="130">
+        </form>
+    </div>
+
+    <form id="button1" action="home1select.html" onsubmit="playSound(event)">
+        <input type="image" src="image/1.png" alt="Button 1" height="" width="" name="level" value="1">
+    </form>
+
+    <form id="button2" action="home2select.html" onsubmit="playSound(event)">
+        <input type="image" src="image/2.png" alt="Button 2" height="" width="" name="level" value="2">
+    </form>
+
+    <form id="button3" action="home3select.html" onsubmit="playSound(event)">
+        <input type="image" src="image/3.png" alt="Button 3" height="" width="" name="level" value="3">
+    </form>
+
+    <form id="button4" action="home4select.html" onsubmit="playSound(event)">
+        <input type="image" src="image/4.png" alt="Button 4" height="" width="" name="level" value="4">
+    </form>
+
+    <form id="button5" action="home5select.html" onsubmit="playSound(event)">
+        <input type="image" src="image/5.png" alt="Button 5" height="" width="" name="level" value="5">
+    </form>
+
+    <script>
+
+
+        function playSound(event) {
+            event.preventDefault(); // Prevent form submission
+
+            let StartButton = document.getElementById('StartButton');
+            StartButton.play();
+
+            // Delay form submission until after the sound plays
+            setTimeout(function() {
+                event.target.submit();
+            }, 200); // Adjust the delay to match the duration of the sound
+        }
+    </script>
+</body>
+</html>
